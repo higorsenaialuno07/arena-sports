@@ -408,3 +408,81 @@ document.addEventListener('DOMContentLoaded', () => {
     filterNews();
 
 });
+
+    // ======================================
+    // TABELA DO BRASILEIRÃO 2026
+    // ======================================
+
+    const standingsContainer = document.querySelector('#standingsContainer');
+
+    async function loadStandings() {
+
+        if (!standingsContainer) return;
+
+        const apiUrl = 'https://api-futebol.com.br';
+        const apiToken = 'test_111c9c75859d52d3fc8ef9314caaea'; // Substitua pela sua chave
+
+        try {
+
+            const response = await fetch(apiUrl, {
+                headers: {
+                    Authorization: `Bearer ${apiToken}`
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erro HTTP: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            renderStandings(data);
+
+        } catch (error) {
+
+            standingsContainer.innerHTML =
+                '<p class="standings__error">Não foi possível carregar a classificação no momento.</p>';
+
+            console.error('Erro ao buscar Brasileirão:', error);
+
+        }
+
+    }
+
+    function renderStandings(teams) {
+
+        const rows = teams.map(item => `
+            <tr>
+                <td>${item.posicao}º</td>
+                <td class="standings__team">
+                    <img src="${item.time.escudo}" alt="${item.time.nome_popular}" width="24" height="24" loading="lazy">
+                    <span>${item.time.nome_popular}</span>
+                </td>
+                <td><strong>${item.pontos}</strong></td>
+                <td>${item.jogos}</td>
+                <td>${item.vitorias}</td>
+                <td>${item.saldo_gols}</td>
+            </tr>
+        `).join('');
+
+        standingsContainer.innerHTML = `
+            <table class="standings__table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Clube</th>
+                        <th>P</th>
+                        <th>J</th>
+                        <th>V</th>
+                        <th>SG</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        `;
+
+    }
+
+    loadStandings();
