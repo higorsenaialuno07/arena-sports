@@ -1,14 +1,18 @@
+
 {
   "name": "arena-sports",
   "version": "1.0.0",
-  "description": "",
+  "description": "Portal de notícias esportivas desenvolvido com HTML5, SCSS e JavaScript.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "sass --watch scss/main.scss:css/main.css",
-    "build": "sass scss/main.scss css/main.css --style=compressed"
+    "build": "node -e \"const sass = require('sass'); require('fs').writeFileSync('css/main.css', sass.compile('scss/main.scss', {style: 'compressed'}).css)\""
   },
-  "keywords": [],
+  "keywords": [
+    "esportes",
+    "noticias",
+    "arena-sports"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
