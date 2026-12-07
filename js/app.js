@@ -415,39 +415,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const standingsContainer = document.querySelector('#standingsContainer');
 
-    async function loadStandings() {
-
+        async function loadStandings() {
         if (!standingsContainer) return;
 
-        const apiUrl = 'https://api-futebol.com.br';
-        const apiToken = 'test_111c9c75859d52d3fc8ef9314caaea'; // Substitua pela sua chave
-
         try {
-
-            const response = await fetch(apiUrl, {
-                headers: {
-                    Authorization: `Bearer ${apiToken}`
-                }
-            });
+            // Chama a sua própria função na Vercel
+            const response = await fetch('/api/tabela');
 
             if (!response.ok) {
                 throw new Error(`Erro HTTP: ${response.status}`);
             }
 
             const data = await response.json();
-
             renderStandings(data);
-
         } catch (error) {
-
             standingsContainer.innerHTML =
                 '<p class="standings__error">Não foi possível carregar a classificação no momento.</p>';
-
             console.error('Erro ao buscar Brasileirão:', error);
-
         }
-
     }
+
 
     function renderStandings(teams) {
 
