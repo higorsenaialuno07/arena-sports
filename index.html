@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Arena Sports: notícias, análises e novidades do mundo esportivo. Futebol, basquete, vôlei e muito mais.">
+
+    <meta name="theme-color" content="#101820">
+
+    <title>Arena Sports | O esporte em primeiro lugar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/main.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <header class="header">
+        <div class="container header__container">
+
+            <a href="#" class="logo" aria-label="Arena Sports - Página inicial">
+                <span class="logo__icon">A</span>
+                <span class="logo__text">ARENA<span>SPORTS</span></span>
+            </a>
+
+            <button
+                class="header__menu-button"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation" id="navigation" aria-label="Navegação principal">
+
+                <a href="#inicio" class="navigation__link navigation__link--active">
+                    Início
+                </a>
+
+                <a href="#noticias" class="navigation__link">
+                    Notícias
+                </a>
+
+                <a href="#modalidades" class="navigation__link">
+                    Modalidades
+                </a>
+
+                <a href="#newsletter" class="navigation__link">
+                    Newsletter
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <section class="hero" id="inicio">
+
+            <div class="container hero__container">
+
+                <div class="hero__content">
+
+                    <span class="section-tag">
+                        <span class="section-tag__dot"></span>
+                        O mundo esportivo em destaque
+                    </span>
+
+                    <h1>
+                        A paixão pelo esporte
+                        <span>começa aqui.</span>
+                    </h1>
+
+                    <p>
+                        Acompanhe as principais notícias, análises,
+                        novidades e histórias que movimentam
+                        o universo esportivo.
+                    </p>
+
+                    <a href="#noticias" class="button button--primary">
+                        Explorar notícias
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+                <div class="hero__visual" aria-label="Imagem de destaque esportiva">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=85"
+                        alt="Estádio de futebol iluminado durante uma partida"
+                    >
+
+                    <div class="hero__overlay">
+
+                        <span>ARENA SPORTS</span>
+
+                        <strong>
+                            Informação para quem vive o esporte.
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="ticker" aria-label="Destaques esportivos">
+
+            <div class="container ticker__container">
+
+                <span class="ticker__label">DESTAQUE</span>
+
+                <p>
+                    Notícias, histórias e novidades do universo esportivo.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="categories" id="modalidades">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-heading__eyebrow">
+                            Explore
+                        </span>
+
+                        <h2>Modalidades esportivas</h2>
+                    </div>
+
+                    <p>
+                        Escolha seu esporte favorito.
+                    </p>
+
+                </div>
+
+                <div class="categories__grid">
+
+                    <button class="category-card" type="button" data-category="Futebol">
+                        <span class="category-card__icon" aria-hidden="true">⚽</span>
+                        <span>Futebol</span>
+                    </button>
+
+                    <button class="category-card" type="button" data-category="Basquete">
+                        <span class="category-card__icon" aria-hidden="true">🏀</span>
+                        <span>Basquete</span>
+                    </button>
+
+                    <button class="category-card" type="button" data-category="Vôlei">
+                        <span class="category-card__icon" aria-hidden="true">🏐</span>
+                        <span>Vôlei</span>
+                    </button>
+
+                    <button class="category-card" type="button" data-category="Tênis">
+                        <span class="category-card__icon" aria-hidden="true">🎾</span>
+                        <span>Tênis</span>
+                    </button>
+
+                    <button class="category-card" type="button" data-category="Automobilismo">
+                        <span class="category-card__icon" aria-hidden="true">🏎️</span>
+                        <span>Automobilismo</span>
+                    </button>
+
+                    <button class="category-card" type="button" data-category="Outros">
+                        <span class="category-card__icon" aria-hidden="true">🏆</span>
+                        <span>Outros</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="news section" id="noticias">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-heading__eyebrow">
+                            Atualizações
+                        </span>
+
+                        <h2>Últimas notícias</h2>
+                    </div>
+
+                    <span class="news__count" id="newsCount">
+                        8 notícias
+                    </span>
+
+                </div>
+
+                <div class="news-toolbar">
+
+                    <div class="search">
+
+                        <label class="sr-only" for="searchInput">
+                            Pesquisar notícias
+                        </label>
+
+                        <span class="search__icon" aria-hidden="true">⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Buscar notícias..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <div class="news-toolbar__controls">
+
+                        <label class="sr-only" for="sortSelect">
+                            Ordenar notícias
+                        </label>
+
+                        <select id="sortSelect">
+                            <option value="recent">Mais recentes</option>
+                            <option value="oldest">Mais antigas</option>
+                            <option value="title">Ordem alfabética</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="filter-list" role="group" aria-label="Filtrar por modalidade">
+
+                    <button class="filter-button filter-button--active" type="button" data-filter="Todos" aria-pressed="true">
+                        Todas
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="Futebol" aria-pressed="false">
+                        Futebol
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="Basquete" aria-pressed="false">
+                        Basquete
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="Vôlei" aria-pressed="false">
+                        Vôlei
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="Tênis" aria-pressed="false">
+                        Tênis
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="Automobilismo" aria-pressed="false">
+                        Automobilismo
+                    </button>
+
+                    <button class="filter-button" type="button" data-filter="Outros" aria-pressed="false">
+                        Outros
+                    </button>
+
+                </div>
+
+                <div
+                    class="news-grid"
+                    id="newsGrid"
+                    aria-live="polite"
+                    aria-busy="false"
+                >
+
+                    <article class="news-card" data-category="Futebol" data-date="2026-12-07">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre futebol">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80"
+                                alt="Jogadores disputando uma partida de futebol"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Futebol</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">07 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">O futebol brasileiro e os desafios da nova temporada</a>
+                            </h3>
+
+                            <p>
+                                Uma análise sobre planejamento, desempenho
+                                e expectativas para o calendário esportivo.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Basquete" data-date="2026-12-06">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre basquete">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80"
+                                alt="Jogador de basquete em uma quadra"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Basquete</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">06 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">Basquete: evolução técnica e novas gerações</a>
+                            </h3>
+
+                            <p>
+                                Conheça as tendências que estão transformando
+                                o desenvolvimento de novos atletas.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Vôlei" data-date="2026-12-05">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre vôlei">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80"
+                                alt="Bola de vôlei durante uma partida"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Vôlei</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">05 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">Vôlei nacional: preparação e competitividade</a>
+                            </h3>
+
+                            <p>
+                                O treinamento e a preparação física são
+                                fundamentais para o alto rendimento.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Tênis" data-date="2026-12-04">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre tênis">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80"
+                                alt="Quadra de tênis preparada para uma partida"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Tênis</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">04 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">Tênis: técnica, concentração e preparação</a>
+                            </h3>
+
+                            <p>
+                                Entenda a importância da estratégia
+                                e da preparação mental nas competições.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Automobilismo" data-date="2026-12-03">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre automobilismo">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80"
+                                alt="Carro esportivo em uma pista"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Automobilismo</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">03 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">Tecnologia e inovação no automobilismo</a>
+                            </h3>
+
+                            <p>
+                                Como engenharia, estratégia e inovação
+                                influenciam o desempenho nas pistas.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Futebol" data-date="2026-12-02">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre estádios">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80"
+                                alt="Estádio de futebol visto das arquibancadas"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Futebol</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">02 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">A importância da torcida no futebol</a>
+                            </h3>
+
+                            <p>
+                                A experiência dos torcedores faz parte
+                                da identidade e da cultura do esporte.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Outros" data-date="2026-12-01">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre preparação esportiva">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80"
+                                alt="Atleta realizando treinamento físico"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Outros</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">01 DE DEZEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">Preparação física e qualidade de vida</a>
+                            </h3>
+
+                            <p>
+                                O esporte como ferramenta de saúde,
+                                disciplina e bem-estar.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <article class="news-card" data-category="Basquete" data-date="2026-11-30">
+
+                        <a href="#" class="news-card__image" aria-label="Leia a notícia sobre quadras esportivas">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80"
+                                alt="Bola de basquete em uma quadra"
+                                loading="lazy"
+                            >
+
+                            <span class="news-card__category">Basquete</span>
+
+                        </a>
+
+                        <div class="news-card__content">
+
+                            <span class="news-card__date">30 DE NOVEMBRO DE 2026</span>
+
+                            <h3>
+                                <a href="#">O crescimento do basquete entre jovens</a>
+                            </h3>
+
+                            <p>
+                                Projetos esportivos ajudam a revelar
+                                talentos e incentivar a prática esportiva.
+                            </p>
+
+                            <a href="#" class="news-card__read">
+                                Ler notícia <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="news__empty" id="emptyMessage" hidden>
+                    Nenhuma notícia encontrada. Tente outra pesquisa ou categoria.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="newsletter" id="newsletter">
+
+            <div class="container newsletter__container">
+
+                <div class="newsletter__content">
+
+                    <span class="section-heading__eyebrow">
+                        Fique atualizado
+                    </span>
+
+                    <h2>
+                        O esporte não para.
+                        <span>Você também não precisa parar de acompanhar.</span>
+                    </h2>
+
+                    <p>
+                        Receba novidades e conteúdos esportivos diretamente
+                        no seu e-mail.
+                    </p>
+
+                </div>
+
+                <form class="newsletter__form" id="newsletterForm" novalidate>
+
+                    <label for="emailInput">
+                        Seu melhor e-mail
+                    </label>
+
+                    <div class="newsletter__field">
+
+                        <input
+                            type="email"
+                            id="emailInput"
+                            name="email"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <button class="button button--primary" type="submit">
+                            Inscrever-se
+                        </button>
+
+                    </div>
+
+                    <p
+                        class="newsletter__feedback"
+                        id="formFeedback"
+                        aria-live="polite"
+                    ></p>
+
+                    <small>
+                        Conteúdo demonstrativo. Nenhum e-mail será enviado a um servidor.
+                    </small>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container footer__container">
+
+            <a href="#inicio" class="logo logo--footer">
+                <span class="logo__icon">A</span>
+                <span class="logo__text">ARENA<span>SPORTS</span></span>
+            </a>
+
+            <p>
+                Informação, paixão e esporte em um só lugar.
+            </p>
+
+            <span class="footer__copyright">
+                © 2026 Arena Sports. Projeto demonstrativo.
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
