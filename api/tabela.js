@@ -1,7 +1,7 @@
 // api/tabela.js
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const apiUrl = 'https://api-futebol.com.br';
-  const apiToken = 'test_111c9c75859d52d3fc8ef9314caaea'; // Substitua pela sua chave
+  const apiToken = 'test_111c9c75859d52d3fc8ef9314caaea'; // Lembre-se de trocar pela sua chave live_ no painel
 
   try {
     const response = await fetch(apiUrl, {
@@ -10,16 +10,36 @@ export default async function handler(req, res) {
       },
     });
 
-    if (!response.ok) {
-      return res.status(response.status).json({ error: 'Erro na API externa' });
+    if (response.ok) {
+      const data = await response.json();
+      res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate');
+      return res.status(200).json(data);
     }
 
-    const data = await response.json();
-    
-    // Libera o acesso para o seu front-end e guarda cache por 10 minutos
+    // Fallback automático caso a chave test_ não tenha permissão no Brasileirão
+    const espnResponse = await fetch('https://espn.com');
+    const espnJson = await espnResponse.json();
+    const entries = espnJson.children[0].standings.entries;
+
+    const tabelaFallback = entries.map((item) => {
+      const getStat = (name) => item.stats.find((s) => s.name === name)?.value ?? 0;
+      return {
+        posicao: getStat('rank'),
+        pontos: getStat('points'),
+        jogos: getStat('gamesPlayed'),
+        vitorias: getStat('wins'),
+        saldo_gols: getStat('pointDifferential'),
+        time: {
+          nome_popular: item.team.shortDisplayName,
+          escudo: item.team.logos?.[0]?.href || '',
+        },
+      };
+    }).sort((a, b) => a.posicao - b.posicao);
+
     res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate');
-    return res.status(200).json(data);
+    return res.status(200).json(tabelaFallback);
+
   } catch (error) {
     return res.status(500).json({ error: 'Erro interno ao buscar tabela' });
   }
-}
+};
